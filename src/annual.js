@@ -3,6 +3,7 @@ const extraJ=Object.keys(metricsJ).slice(3)
 const jimDefaults=()=>({letters:{},cash:[],goal:0,month:'2028-07',packs:{}})
 const shortStr=(v,n)=>typeof v==='string'&&v.length<=n
 function validJim(j){
+ if(j?.profile!=null&&(!shortStr(j.profile.name,48)||!Number.isInteger(j.profile.goal)||j.profile.goal<0||j.profile.goal>10080))throw Error('Invalid profile')
  if(!j||typeof j.letters!=="object"||Array.isArray(j.letters)||typeof j.packs!=="object"||Array.isArray(j.packs)||!Number.isSafeInteger(j.goal)||j.goal<0||!/^\d{4}-(0[1-9]|1[0-2])$/.test(j.month)||!Array.isArray(j.cash)||!j.cash.every(r=>r&&cleanDate(r.date)&&Number.isSafeInteger(r.value)&&Math.abs(r.value)<=99999999999&&shortStr(r.note,150))||!j.letters||!Object.entries(j.letters).every(([y,v])=>/^\d{4}$/.test(y)&&shortStr(v,4000))||!j.packs||!Object.entries(j.packs).every(([k,v])=>/^p\d+$/.test(k)&&shortStr(v.name,80)&&Array.isArray(v.items)&&v.items.every(x=>shortStr(x,80))))throw Error('Invalid JIM data')
  return j
 }

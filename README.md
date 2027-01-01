@@ -1,33 +1,35 @@
 # ЖИМ · Project 4374
 
-Personal journal and home coach for the journey to Khüiten. January 1, 2028 opens the 2027 review on launch using your device date. You can open Review any time. This is a local journal with no notification service or cloud account.
+A home training coach, habit tracker and outdoor journal. Version 7 adds a profile, weekly minutes goal and optional sync between trusted devices. Today and Review work locally without sign-in. January 1, 2028 opens the 2027 recap.
 
-## Start
+## Deploy to Cloudflare Workers
 
-Open JIM-v6.html in a browser for a standalone trial. For daily use, upload the contents of dist or the separate JIM-Pages-v6.zip as a dedicated Cloudflare Pages project at its own origin. Use the same HTTPS address and browser each time. The hosted build includes a manifest and service worker. Allow the first online load to finish, reload, then test offline before a trip. Close all app tabs and reopen to pick up an installed update. Use a dedicated project because the service worker covers the site root.
+1. Export a backup on each existing device. Close old tabs after deployment and reopen the same production URL. A cached v6 tab can keep using the old store until it closes.
+2. Connect the existing Worker named `jim` to this repository. Production branch is `main`, root is the repository root, build command is `node build.mjs`, deploy command is `npx wrangler deploy`. Remove any old deploy override such as `--assets` or `--name` that conflicts with wrangler.toml. Keep production credentials away from untrusted PR builds.
+3. Wrangler 4.45+ can provision and retain the D1 binding `DB` on deploy. Verify DB under the Worker’s Bindings tab. If automatic provisioning is unavailable, create a dedicated D1 database and specify its database_name and database_id under the DB entry before redeploying. The API creates the journal table on first authorized use.
+4. Open the production site, select **My profile → First device setup → Generate key → Copy key**. Keep the generated 64 lowercase hex characters in your password manager. Do this once. Never paste them into GitHub, a preview build, chat, logs or a URL.
+5. In **Workers & Pages → jim → Settings → Variables and Secrets**, add a **Secret** named `JIM_SYNC_KEY` with that value and deploy. Use a runtime secret, separate from build variables. Until the secret and DB are configured, the journal API returns 503 and local use is available.
+6. Start with the device holding your entries. In My profile enter the key and choose **Connect & sync**. Wait for **Synced**. Open the same production URL on the second device and connect with the same key before making edits. Use **Remember key** only on a trusted browser. Otherwise reconnect after reload.
+7. Test with a harmless habit check on one device and use **Sync now** from Today on the other. Verify both directions, then undo the test. Verify that an unauthenticated GET to /api/journal returns 401. Never test with real data on preview deployments.
 
-## Keep your data
+## Storage and recovery
 
-The app writes to localStorage under jim-v6. On first use it checks for khuiten-v5, khuiten-v3 and khuiten-v1 on the same origin. Export a backup in the previous app first. If the site address, browser, profile or file location changes, import the JSON manually. Import replaces all current data after confirmation. Export before importing. Backups can contain locations, finances, notes and body data in plain text. Keep them private and outside the deployment directory. The app reminds you to export after your first records and 30 days after an export. Check your downloaded copy. Clearing browser data or exhausting browser storage can lose records. Anyone with access to the same browser profile can view them. There is no authentication or cross-device sync.
+- The app shell is public. One shared bearer secret protects one private journal on this Worker. Anyone with the key can read or overwrite the whole cloud copy. Use separate Workers and databases for separate users. This is not end-to-end encryption. Rotate a compromised secret in Cloudflare and reconnect your devices.
+- Local records and optional remembered credentials remain accessible to anyone using that browser profile. Disconnect forgets the credential and leaves local and remote records in place. To remove remote data deliberately, disconnect every device and delete the dedicated database after making a backup.
+- First launch copies the previous jim-v6 state into jim-v7-device on the same origin. The old key is untouched. Backups retain the v6 record format with an optional profile and exclude the credential. Import replaces this device’s record and, when connected, can sync that replacement. Back up both devices before importing. Never commit exports, photos, routes or secrets.
+- Writes save on the device first, sync shortly afterward and retry on focus, online and every 90 seconds while visible. Return to Today and close forms to receive updates. Use one tab at a time. Export immediately if device storage fails.
+- Each journal is a single versioned D1 snapshot up to 1,800,000 UTF-8 bytes. Larger records stay local subject to browser quota. Simultaneous changes pause sync. Export both copies before choosing one. There is no field-level merge or in-app version history.
+- After a rollback v6 sees its original data. Export v7 first if you need to transfer changes. Avoid editing both versions.
 
-## A year in ЖИМ
+## Development
 
-Use Today to check in and mark habits. Edit the existing day to combine activities under one primary category. Record multiple exercises in that entry. Open Review and write your future self a note, then add a small win when you log a day. Print / PDF uses the device print dialog.
+Use Node 22.13+ or 24 for the SQLite test. The builder concatenates the source modules in order, generates JIM-v7.html for local use and writes dist for Workers. Static hosting alone only provides local mode.
 
-The yearly headline includes unique dates with a journal entry or habit check. Active days have positive minutes, distance or exercise counts. Rest entries count as journal days. Missing measurements stay blank. Habit history follows the habit, so deleting a habit removes its past marks. Adventure days use a place or saved track. Passport accepts a single GPX track segment or route up to 8 MB. It estimates distance before simplifying to 400 points and draws an outline. Enter ascent manually. Keep original GPX files for navigation. Gear weight counts each selected item once. Enter fund transactions separately from gear purchases. The suggested monthly amount includes both current and target months. July 2028 is an editable placeholder.
+```sh
+node build.mjs
+node tests/run.cjs
+node tests/offline.cjs
+node tests/sync.mjs
+```
 
-## Develop
-
-Use recent Node.js with no npm dependencies.
-
-    node build.mjs
-    node tests/run.cjs
-    node tests/offline.cjs
-
-The builder joins source files in the listed order into one classic script, adds the styles and panels, and writes both JIM-v6.html and dist. The tests use mocked browser APIs. For manual checks on a test origin, verify mobile navigation, a timed course, a saved journal day, JSON restore, GPX file import, PDF output and offline reload. The coach uses user-selected routines and cannot assess injuries or determine summit readiness.
-
-## Cloudflare Pages from GitHub
-
-Connect this repository to a new Pages project. Choose production branch `main`, framework preset None, and leave the root directory blank. Set the build command to `node build.mjs && node tests/run.cjs && node tests/offline.cjs` and output directory to `dist`. Use a recent Node.js version. Push future changes to a feature branch and open a pull request for preview before merging.
-
-This repository is public. Use synthetic data in tests and previews. Keep personal exports, GPX files, screenshots of journals, credentials and private deployment settings out of Git. Preview URLs have separate browser storage from production.
+Tests use mocked DOM and cache APIs plus an in-memory SQLite adapter for D1. The coach cannot assess injuries or summit readiness. GPX outlines are journal illustrations. Keep the original tracks for navigation.

@@ -1,0 +1,33 @@
+<div class="deviceBar">
+ <button id="accountOpen"><span id="profileName">My profile</span> · <span id="syncLabel">On this device</span> ↗</button>
+</div>
+<dialog id="account">
+ <div class="line"><h2>Profile &amp; sync</h2><button id="accountClose" aria-label="Close">✕</button></div>
+ <form id="profileForm">
+  <label>Display name<input id="nickname" maxlength="48" placeholder="How should we greet you?"></label>
+  <label>Weekly activity goal in minutes<input id="weekGoal" type="number" min="1" max="10080" placeholder="Optional"></label>
+  <button class="muted">Save profile</button>
+ </form>
+ <hr>
+ <div class="tag">Private journal · Cloudflare D1</div>
+ <p id="syncMessage" role="status"></p>
+ <p class="small">Connecting uploads your journal, routes, body logs, habits, finances and profile to this Worker. Anyone with the key can read and replace this data. Local records remain visible on this browser.</p>
+ <div id="pairArea">
+  <details><summary>First device setup</summary>
+   <p>Generate a key here. Save it in a password manager. Set it as the Worker secret JIM_SYNC_KEY, then connect. Use the same key on your other device.</p>
+   <button id="makeKey" class="muted">Generate key</button><button id="copyKey">Copy key</button>
+  </details>
+  <form id="pairForm" method="dialog">
+   <label>Sync key<input type="password" id="pairKey" autocomplete="off" pattern="[0-9a-f]{64}" maxlength="64" required placeholder="64 lowercase hex characters"></label>
+   <label class="remember"><input id="rememberKey" type="checkbox"> Remember key on this trusted device</label>
+   <button class="primary" id="linkKey">Connect &amp; sync</button>
+  </form>
+ </div>
+ <div id="linkedArea"><button id="syncNow" class="primary">Sync now</button><button id="disconnect">Disconnect &amp; forget key</button></div>
+ <div id="chooseCopy" hidden>
+  <h3>Two different copies</h3><p id="difference"></p>
+  <p>These choices replace a whole journal. Export both copies first if you need entries from each.</p>
+  <button id="localCopy">Export device</button><button id="remoteCopy">Export cloud</button>
+  <button class="muted" id="takeRemote">Use cloud copy</button><button class="muted" id="sendLocal">Use device copy</button>
+ </div>
+</dialog>
