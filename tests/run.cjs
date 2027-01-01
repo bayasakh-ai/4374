@@ -1,4 +1,4 @@
-const assert=require('node:assert'),html=require('fs').readFileSync(__dirname+'/../JIM-v6.html','utf8')
+const assert=require('node:assert'),html=require('fs').readFileSync(__dirname+'/../JIM-v7.html','utf8')
 class Mock{constructor(){this.value='';this.hidden=true;this.style={};this.children=[]}append(...x){this.children.push(...x)}replaceChildren(){this.children=[]}setAttribute(){}add(){}showModal(){}close(){}}
 const elements=Object.fromEntries([...html.matchAll(/id="(\w+)"/g)].map(m=>[m[1],new Mock()]))
 let events=[],navigator={vibrate:s=>events.push(s)},SpeechSynthesisUtterance=class{constructor(m){this.text=m}},now=1000;const performance={now:()=>now},cancelAnimationFrame=()=>{},requestAnimationFrame=()=>7;const document={body:{classList:{toggle(){}}},addEventListener:(n,f)=>document.onhidden=f,createElement:()=>new Mock(),querySelectorAll:()=>[],getElementById:id=>elements[id]},Option=Mock,window={speechSynthesis:{cancel(){},speak(l){events.push(l.text)},getVoices(){return [{localService:true,lang:"en-US"}]}},addEventListener(){}},scrollTo=()=>{},confirm=()=>true,localStorage={getItem(k){return this[k]},setItem(k,v){this[k]=v}}
@@ -101,7 +101,7 @@ $('entry').onsubmit({preventDefault(){}})
 assert.equal($('total').textContent,20)
 openEntry(state.days[0]); $('mins').value='25';$('entry').onsubmit({preventDefault(){}})
 assert.equal($('total').textContent,25)
-assert.equal(state.days[0].moves[0].count,'20');let json=localStorage[key];assert.deepEqual(parse(json),state)
+assert.equal(state.days[0].moves[0].count,'20');let json=JSON.stringify(JSON.parse(localStorage[deviceKey]).data);assert.deepEqual(parse(json),state)
 assert.throws(()=>parse(json.replace('"back":"4"','"back":"11"')))
 openEntry(state.days[0]);$('remove').onclick();assert.equal(state.days.length,0)
 $('file').onchange({target:{files:[{text:async()=>json}]}}).then(()=>{assert.equal($('total').textContent,25);assert.equal(state.gear[0].paid,'450000');assert.equal(state.habits[4].dates.length,1);console.log('passed add edit total storage validation delete restore');clearTimeout(timer)})

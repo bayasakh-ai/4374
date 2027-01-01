@@ -7,3 +7,5 @@ function paintExtra(){
  if(currentPage==='fund')paintFund()
 }
 initBody();loadTraining();page(day()==='2028-01-01'?'review':'home');render();window.addEventListener('focus',()=>{if(!document.querySelector('dialog[open]')){displayToday();render()}})
+
+startSync()
