@@ -1,0 +1,10 @@
+
+const $=id=>document.getElementById(id),key='jim-v6',kinds=['Rest / check-in','Walking pad','Outdoor walk','Cycling','Strength','Hiking','Climbing skills','Kegels','Fishing','Camping','Other'],fields=['date','kind','mins','km','back','knee','sleep','notes']
+const stages=[
+['Winter 2027','Find a comfortable baseline','Discuss any recurring pain or movement limitations with a physiotherapist.','Record a week of ordinary activity and rest.','Identify a comfortable flat walking duration.'],
+['Spring and summer 2027','Return to the hills','After assessment, try short, gentle descents on familiar trails.','Log an easy road ride and check how you feel afterward.','Explore a familiar trail in suitable conditions and record how the descent feels.'],
+['Autumn 2027 to spring 2028','Build mountain skills','Practice consecutive hiking days when comfortable.','Take an instructor-led course in crampons, ice axe self-arrest and roped glacier travel.','Practice crevasse rescue with a qualified instructor.'],
+['Summer 2028','Altai Tavan Bogd','Review readiness, turnaround rules and emergency plans with a qualified glacier guide.','Plan gradual acclimatization and weather days. Discuss Malchin as an optional climb.','Attempt Khüiten only if health, conditions and the guide’s assessment allow.']]
+const categories=['Camping','Climbing','Cycling','Fishing','Hiking','Other'],statuses=['Wishlist','To rent','Ordered','Owned','Rented','Borrowed'],priorities=['First','Later','Ask guide'],gearKeys=['itemName','status','priority','estimate','paid','url','details']
+const suggestions=[
+['Hiking','Walking shoes'],['Hiking','Daypack'],['Hiking','Rain shell'],['Cycling','Bike helmet'],['Cycling','Front and rear lights'],['Cycling','Pump and tube repair kit'],['Camping','Sleeping pad'],['Camping','Sleeping bag'],['Camping','Tent'],['Camping','Headlamp'],['Climbing','Mountaineering boots'],['Climbing','Crampons'],['Climbing','Climbing helmet'],['Climbing','Harness'],['Climbing','Ice axe'],['Fishing','Fishing rod'],['Fishing','Reel'],['Fishing','Tackle box']]

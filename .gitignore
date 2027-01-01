@@ -1,0 +1,15 @@
+/dist/
+/JIM-*.html
+node_modules/
+.env*
+.dev.vars*
+.wrangler/
+*.json
+*.gpx
+*.fit
+*.tcx
+*.sqlite*
+*.zip
+*.pem
+*.key
+.DS_Store

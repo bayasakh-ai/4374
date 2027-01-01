@@ -1,0 +1,22 @@
+<section hidden id="bodylog">
+<div class="sectionTitle"><div><div class="tag">Daily check-in</div><h1>Body & recovery</h1></div><button class="primary" id="checkNow">Check in</button></div>
+<div class="twocol"><article><div class="line"><h2>Last 30 days</h2><select aria-label="Select metric" id="signal"></select></div><div id="signals"></div></article>
+<article><h2>Where did you feel it?</h2><p>Choose an area to see your ratings. Select a day to edit your check-in.</p><div id="bodyMap"></div></article></div>
+<article><h2>Check-in history</h2><div id="reads"></div></article></section>
+<section id="review" hidden>
+<div class="sectionTitle"><div><div class="tag">ЖИМ &nbsp; / &nbsp; Year in review</div><h1 id="yearTitle">My 2027</h1></div><div class="line"><select id="reviewYear" aria-label="Year"></select><button class="primary" id="printYear">Print / PDF</button></div></div>
+<article class="recap"><div id="summaryText"></div><div id="yearStats" class="six"></div></article>
+<article><div class="line wrap"><h2>My year in days</h2><select id="heatKind" aria-label="Heatmap activity"></select></div><div id="yearHeat"></div><p id="dayDetail" class="small"></p></article>
+<div class="twocol"><article><h2>Monthly activity</h2><div id="months"></div></article><article><h2>What I kept doing</h2><div id="habitCounts"></div><h2>My activities</h2><div id="activityCounts"></div></article></div>
+<article><h2>How I felt</h2><p class="small">First and last recorded values in the selected year. Missing entries are excluded.</p><div id="bodyReview"></div></article>
+<div class="twocol"><article><h2>Moments worth keeping</h2><div id="memories"></div></article><article><h2>Achievements</h2><div id="badges"></div></article></div>
+<article><div class="line wrap"><h2 id="letterTitle"></h2><button id="writeLetter" class="muted">Write a note</button></div><div id="letterText" class="note"></div></article>
+<p class="small">Totals use dated journal entries and habit checkmarks. Trip details link to the same journal day. No missing days are estimated.</p>
+</section>
+<dialog id="letterBox"><form id="letterForm"><h2>To my future self</h2><label>What would you love to look back on?<textarea id="letter" rows="9" maxlength="4000"></textarea></label><div class="line actions"><button type="button" id="noLetter">Cancel</button><button class="primary">Save note</button></div></form></dialog>
+<section id="trips" hidden><div class="sectionTitle"><div><div class="tag">Outdoor journal</div><h1>Passport</h1></div><button id="addTrip" class="primary">＋ Adventure</button></div>
+<article><h2>My routes</h2><p>Give your journal day a place name. Add a GPX track to see its shape and distance offline. Elevation gain is entered separately.</p><div id="tripList"></div></article></section>
+<section id="fund" hidden><div class="sectionTitle"><div><div class="tag">Project 4374</div><h1>Expedition fund</h1></div><button class="primary" id="addCash">＋ Transaction</button></div>
+<article><form id="goalForm" class="line wrap"><label>Target balance (₮)<input id="goalMoney" required type="number" min="0" max="99999999999"></label><label>Target month<input type="month" id="goalMonth" required></label><button class="muted">Update target</button></form>
+<div id="balance"></div></article><article><h2>Deposits &amp; expenses</h2><p>Gear payments are shown separately. Record an expense here only when you use the fund to pay for it.</p><div id="ledger"></div></article></section>
+<dialog id="cashBox"><form id="cashForm"><h2>Fund transaction</h2><label>Date<input type="date" id="cashDate" required></label><label>Type<select id="cashType"><option>Deposit</option><option>Expense</option></select></label><label>Amount (₮)<input id="cashValue" required type="number" min="1" max="99999999999"></label><label>Note<input id="cashNote" maxlength="150"></label><div class="line actions"><button id="noCash" type="button">Cancel</button><button class="primary">Save</button></div></form></dialog>
