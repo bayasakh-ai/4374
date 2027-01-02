@@ -1,6 +1,16 @@
 # ЖИМ · Project 4374
 
-A home training coach, habit tracker and outdoor journal. Version 7 adds a profile, weekly minutes goal and optional sync between trusted devices. Today and Review work locally without sign-in. January 1, 2028 opens the 2027 recap.
+A home training coach, habit tracker and outdoor journal. Version 8 includes daily planning, sleep and reflection tools alongside the existing optional device sync.
+
+## Daily life
+
+- Today shows a local, rules-based briefing using your own check-ins, recent activity and priorities. It does not contact an AI service, diagnose symptoms or assess medical readiness.
+- Choose Going to sleep at bedtime and I’m awake in the morning. Confirm both local times before saving. The timer uses timestamps and works with the app closed. This is manual tracking without sensor detection. Enter minutes awake to adjust the estimate. One main night is recorded per wake date. Open Trends & goal for earlier dates, a sleep goal and calendar. Sleep charts show minutes while legacy journal hours round to tenths.
+- Morning and evening share the day’s journal record with activities. Reopen either from Journal. A morning check-in can add three priorities. Evening reflection can add a task for tomorrow. Body includes separate morning and evening mood and energy trends.
+- Use the planner arrows to change day. Tap a title to edit its due time or schedule. Checkmarks apply to individual dates. Carryover shows unfinished one-time tasks on Today. Repeating items support daily, weekdays or weekly schedules. Deleting a series clears its completion history.
+- Before upgrading, export a backup and let v7 finish syncing. Close old tabs and reload the production site on each device before editing. The device key, API, credentials, backup schema and D1 table are unchanged. No database migration is needed. Avoid editing with older clients that do not know about v8 fields.
+
+Today and Review work locally without sign-in. January 1, 2028 opens the 2027 recap.
 
 ## Deploy to Cloudflare Workers
 
@@ -23,7 +33,7 @@ A home training coach, habit tracker and outdoor journal. Version 7 adds a profi
 
 ## Development
 
-Use Node 22.13+ or 24 for the SQLite test. The builder concatenates the source modules in order, generates JIM-v7.html for local use and writes dist for Workers. Static hosting alone only provides local mode.
+Use Node 22.13+ or 24 for the SQLite test. The builder concatenates the source modules in order, generates JIM-v8.html for local use and writes dist for Workers. Static hosting alone only provides local mode.
 
 ```sh
 node build.mjs

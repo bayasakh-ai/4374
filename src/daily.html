@@ -1,0 +1,69 @@
+<div class="day8">
+ <article class="brief8">
+  <div class="line wrap"><div class="tag">Coach’s briefing</div><small id="briefDate"></small></div>
+  <h2 id="briefTitle"></h2><p id="briefPlan"></p><small id="briefWhy"></small>
+  <div class="row8"><button class="primary" id="morning8">Morning check-in</button><button class="muted" id="evening8">Evening reflection</button><button data-page="journal">History ↗</button></div>
+ </article>
+ <div class="panes8">
+  <article class="night8">
+   <div class="line"><div class="tag">☾ &nbsp; Sleep</div><button id="editNight">Log / edit ↗</button></div>
+   <h2 id="slept8"></h2><p id="sleepInfo"></p>
+   <div id="weekSleep"></div><small id="sleepAverage"></small>
+   <div class="row8"><button class="muted" id="bed8">Going to sleep</button><button id="trends8">Trends &amp; goal</button></div>
+  </article>
+  <article>
+   <div class="line wrap"><h2 id="todoHeading">Today’s priorities</h2><button class="primary" id="newTodo">＋ Add</button></div>
+   <div class="row8 nav8"><button aria-label="Previous day" id="prev8">‹</button><input type="date" id="planDate" aria-label="Plan date"><button aria-label="Next day" id="next8">›</button><button id="today8">Today</button></div>
+   <div id="progress8"></div><div id="list8"></div><small id="count8"></small>
+  </article>
+ </div>
+</div>
+<dialog id="nightBox"><form id="nightForm">
+ <div class="tag">Sleep journal</div><h2>How was your night?</h2>
+ <p>Confirm both times. To log a different wake date, use Trends &amp; goal. Enter local times and include time falling asleep in minutes awake.</p>
+ <label>Bedtime<input type="datetime-local" id="bedStart" required></label>
+ <label>Wake-up<input type="datetime-local" id="bedEnd" required></label>
+ <div class="pair"><label>Minutes awake<input type="number" id="awake8" min="0" max="1440" placeholder="Optional"></label>
+ <label>Awakenings<input type="number" id="wakes8" min="0" max="999" placeholder="Optional"></label></div>
+ <label>Quality / 10<input type="number" min="0" max="10" id="nightQuality"></label>
+ <p id="estimate8" role="status"></p>
+ <div class="row8"><button type="button" id="cancelNight">Cancel</button><button type="button" id="discard8" class="danger">Discard timer</button><button class="primary">Save night</button></div>
+</form></dialog>
+<dialog id="trendsBox">
+ <div class="line"><h2>Sleep trends</h2><button id="closeTrends">Close</button></div>
+ <div id="averages8"></div>
+ <form id="goal8" class="row8"><label>Goal (hours)<input type="number" min="0.1" step="0.1" max="24" id="goalHours" placeholder="Optional"></label><button class="muted">Save goal</button></form>
+ <div class="line"><button id="lastMonth8" aria-label="Previous month">‹</button><h3 id="month8"></h3><button id="nextMonth8" aria-label="Next month">›</button></div>
+ <div id="calendar8"></div><p class="small" id="calendarHint"></p>
+ <p class="small">Select a day to edit a night. Estimates subtract reported time awake only. Missing nights are excluded.</p>
+</dialog>
+<dialog id="taskBox"><form id="taskForm">
+ <div class="tag">Planner</div><h2 id="taskTitle"></h2>
+ <label>Priority<input required maxlength="100" id="taskName" placeholder="What matters today?"></label>
+ <div class="pair"><label>Starts<input required type="date" id="taskDay"></label><label>Due time<input type="time" id="taskTime"></label></div>
+ <div class="pair"><label>Importance<select id="taskRank"><option>Essential</option><option>Important</option><option>Personal</option></select></label>
+ <label>Repeat<select id="taskRepeat"><option>Once</option><option>Daily</option><option>Weekdays</option><option>Weekly</option></select></label></div>
+ <label class="carry8"><input type="checkbox" id="taskCarry"> Carry unfinished one-time task forward</label>
+ <p class="small">Changes to a repeating task apply to the series. Each day has its own checkmark.</p>
+ <div class="row8"><button type="button" id="removeTask" class="danger">Delete</button><button type="button" id="cancelTask">Cancel</button><button class="primary">Save priority</button></div>
+</form></dialog>
+<dialog id="reflectBox"><form id="reflectForm">
+ <div class="tag" id="reflectDate"></div><h2 id="reflectTitle"></h2>
+ <div id="amFields">
+  <div class="pair"><label>Mood / 10<input type="number" min="0" max="10" id="amMood"></label><label>Energy / 10<input type="number" min="0" max="10" id="amEnergy"></label></div>
+  <div class="pair"><label>Sleep hours<input type="number" min="0" max="24" step=".1" id="amSleep"></label><label>Quality / 10<input type="number" min="0" max="10" id="amQuality"></label></div>
+  <div class="pair"><label>Back pain / 10<input type="number" min="0" max="10" id="amBack"></label><label>Left knee / 10<input type="number" min="0" max="10" id="amKnee"></label></div>
+  <label>Soreness / 10<input type="number" min="0" max="10" id="amSore"></label>
+  <label>What would make today a good day?<textarea id="intention8" maxlength="500"></textarea></label>
+  <details><summary>Add up to three priorities</summary><input id="first8" aria-label="First priority" maxlength="100"><input id="second8" aria-label="Second priority" maxlength="100"><input id="third8" aria-label="Third priority" maxlength="100"></details>
+ </div>
+ <div id="pmFields">
+  <div class="pair"><label>Evening mood / 10<input type="number" min="0" max="10" id="pmMood"></label><label>Evening energy / 10<input type="number" min="0" max="10" id="pmEnergy"></label></div>
+  <label>What did you accomplish?<textarea id="pmWin" maxlength="300"></textarea></label>
+  <label>What did you learn?<textarea id="learn8" maxlength="500"></textarea></label>
+  <label>What could you improve?<textarea id="improve8" maxlength="500"></textarea></label>
+  <label>What are you grateful for?<textarea id="thanks8" maxlength="500"></textarea></label>
+  <label>Add tomorrow’s first priority<input id="tomorrow8" maxlength="100"></label>
+ </div>
+ <div class="row8"><button type="button" id="cancelReflect">Cancel</button><button class="primary">Save check-in</button></div>
+</form></dialog>
