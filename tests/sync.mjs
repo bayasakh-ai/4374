@@ -79,3 +79,74 @@ assert.equal(loser('dirty'),true)
 await link(loser)
 assert.equal(loser('revision'),5)
 console.log('Passed API auth, v6 migration, two-device refresh, stale writes, conflict choices, offline changes and reconnect')
+
+// Use two fresh browser profiles and the existing Worker adapter.
+db.exec('DELETE FROM journal')
+const phone=device(),laptop=device()
+await link(phone);await link(laptop)
+const submit=id=>"$('"+id+"').onsubmit({preventDefault(){}})"
+phone(`
+ const realClock=day
+ day=(n=0)=>shiftDate('2026-01-03',n)
+ let localNow='2026-01-02T23:30'
+ localMinute=()=>localNow
+ $('bed8').onclick()
+`)
+await phone('syncJournal()')
+await laptop('syncJournal()')
+assert.equal(laptop('state.jim.bed'),'2026-01-02T23:30')
+phone(`
+ localNow='2026-01-03T08:00'
+ $('bed8').onclick()
+ $('awake8').value='25';$('wakes8').value='2';$('nightQuality').value='6'
+ ${submit('nightForm')}
+`)
+assert.equal(phone('minutes8(record8(day()))'),485)
+assert.equal(phone('record8(day()).sleep'),'8.1')
+assert.equal(phone('state.jim.bed'),undefined)
+phone(`
+ $('morning8').onclick()
+ $('amEnergy').value='8';$('amMood').value='7';$('amBack').value='1';$('amKnee').value='0'
+ $('first8').value='Morning walk'
+ $('intention8').value='A quiet morning'
+ ${submit('reflectForm')}
+`)
+assert.equal(phone('$("briefTitle").textContent'),'Keep today flexible')
+phone(`
+ $('newTodo').onclick()
+ $('taskName').value='Stretch break';$('taskRepeat').value='Daily';$('taskTime').value='15:00'
+ ${submit('taskForm')}
+ const daily=plan8(day())[1]
+ daily.done.push(day());save()
+ $('evening8').onclick()
+ $('pmMood').value='9';$('pmEnergy').value='6';$('learn8').value='Rest matters';$('pmWin').value='A walk'
+ $('tomorrow8').value='Prepare breakfast'
+ ${submit('reflectForm')}
+ openEntry(record8(day()));$('mins').value='20';$('kind').value='Outdoor walk'
+ ${submit('entry')}
+ $('trends8').onclick();$('goalHours').value='8'
+ ${submit('goal8')}
+`)
+assert.equal(phone('state.days.length'),1)
+assert.equal(phone('plan8(day(1)).length'),2)
+assert.equal(phone('due8({...daily,repeat:"Weekdays"},day())'),false)
+assert.equal(phone('due8({...daily,repeat:"Weekly"},day(7))'),true)
+assert.equal(phone('due8({...daily,repeat:"Once",start:day(-1),done:[],carry:true},day())'),true)
+assert.equal(phone('daily.done.includes(day(1))'),false)
+assert.equal(phone('minutes8(record8(day()))'),485)
+assert.equal(phone('record8(day()).am'),'A quiet morning')
+assert.equal(phone('record8(day()).pm.learn'),'Rest matters')
+assert.equal(phone('record8(day()).moodPM'),'9')
+assert.equal(phone('record8(day()).mood'),'7')
+assert.equal(phone('state.jim.sleepGoal'),480)
+assert.equal(phone('JSON.stringify(parse(JSON.stringify(state)))===JSON.stringify(state)'),true)
+assert.throws(()=>phone('parse(JSON.stringify({...state,jim:{...state.jim,tasks:[{}]}}))'))
+assert.throws(()=>phone('parse(JSON.stringify({...state,days:[{...state.days[0],night:{}}]}))'))
+await phone('syncJournal()')
+await laptop('syncJournal()')
+assert.equal(laptop('state.days[0].night.awake'),25)
+assert.equal(laptop('state.days[0].pm.learn'),'Rest matters')
+assert.equal(laptop('state.jim.tasks.length'),3)
+assert.equal(laptop('state.jim.sleepGoal'),480)
+assert.equal(laptop('state.days[0].mins'),'20')
+console.log('Passed overnight timer, two check-ins, recurrence, goal, activity edit, briefing, import and v8 sync')

@@ -1,14 +1,14 @@
-const metricsJ={back:['Lower back',10],knee:['Left knee',10],sleep:['Sleep hours',24],energy:['Energy',10],stress:['Stress',10],quality:['Sleep quality',10],sore:['Soreness',10],effort:['Effort',10],weight:['Weight (kg)',600],waist:['Waist (cm)',400],pulse:['Resting bpm',300],vapes:['Vape sessions',9999],shoulders:['Shoulders',10],neck:['Neck',10],rightKnee:['Right knee',10],feet:['Feet',10]}
+const metricsJ={back:['Lower back',10],knee:['Left knee',10],sleep:['Sleep hours',24],energy:['Energy',10],stress:['Stress',10],quality:['Sleep quality',10],sore:['Soreness',10],effort:['Effort',10],weight:['Weight (kg)',600],waist:['Waist (cm)',400],pulse:['Resting bpm',300],vapes:['Vape sessions',9999],shoulders:['Shoulders',10],neck:['Neck',10],rightKnee:['Right knee',10],feet:['Feet',10],mood:['Morning mood',10],moodPM:['Evening mood',10],energyPM:['Evening energy',10]}
 const extraJ=Object.keys(metricsJ).slice(3)
 const jimDefaults=()=>({letters:{},cash:[],goal:0,month:'2028-07',packs:{}})
 const shortStr=(v,n)=>typeof v==='string'&&v.length<=n
 function validJim(j){
  if(j?.profile!=null&&(!shortStr(j.profile.name,48)||!Number.isInteger(j.profile.goal)||j.profile.goal<0||j.profile.goal>10080))throw Error('Invalid profile')
- if(!j||typeof j.letters!=="object"||Array.isArray(j.letters)||typeof j.packs!=="object"||Array.isArray(j.packs)||!Number.isSafeInteger(j.goal)||j.goal<0||!/^\d{4}-(0[1-9]|1[0-2])$/.test(j.month)||!Array.isArray(j.cash)||!j.cash.every(r=>r&&cleanDate(r.date)&&Number.isSafeInteger(r.value)&&Math.abs(r.value)<=99999999999&&shortStr(r.note,150))||!j.letters||!Object.entries(j.letters).every(([y,v])=>/^\d{4}$/.test(y)&&shortStr(v,4000))||!j.packs||!Object.entries(j.packs).every(([k,v])=>/^p\d+$/.test(k)&&shortStr(v.name,80)&&Array.isArray(v.items)&&v.items.every(x=>shortStr(x,80))))throw Error('Invalid JIM data')
+ if(!j||!validLife(j)||typeof j.letters!=="object"||Array.isArray(j.letters)||typeof j.packs!=="object"||Array.isArray(j.packs)||!Number.isSafeInteger(j.goal)||j.goal<0||!/^\d{4}-(0[1-9]|1[0-2])$/.test(j.month)||!Array.isArray(j.cash)||!j.cash.every(r=>r&&cleanDate(r.date)&&Number.isSafeInteger(r.value)&&Math.abs(r.value)<=99999999999&&shortStr(r.note,150))||!j.letters||!Object.entries(j.letters).every(([y,v])=>/^\d{4}$/.test(y)&&shortStr(v,4000))||!j.packs||!Object.entries(j.packs).every(([k,v])=>/^p\d+$/.test(k)&&shortStr(v.name,80)&&Array.isArray(v.items)&&v.items.every(x=>shortStr(x,80))))throw Error('Invalid JIM data')
  return j
 }
 function dayExtras(d){
- return extraJ.concat('gain').every(k=>d[k]==null||d[k]===''||typeof d[k]==='string'&&/^\d+(\.\d+)?$/.test(d[k])&&Number(d[k])<=(metricsJ[k]?.[1]||20000))&&shortStr(d.place??'',120)&&shortStr(d.win??'',300)&&(!d.track||Array.isArray(d.track)&&d.track.length<=400&&d.track.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n)&&Math.abs(n)<=180)))
+ return validLifeDay(d)&&extraJ.concat('gain').every(k=>d[k]==null||d[k]===''||typeof d[k]==='string'&&/^\d+(\.\d+)?$/.test(d[k])&&Number(d[k])<=(metricsJ[k]?.[1]||20000))&&shortStr(d.place??'',120)&&shortStr(d.win??'',300)&&(!d.track||Array.isArray(d.track)&&d.track.length<=400&&d.track.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n)&&Math.abs(n)<=180)))
 }
 function sumOf(rows,k){return rows.reduce((a,d)=>a+Number(d[k]||0),0)}
 function numberJ(n){return n.toLocaleString('en-US',{maximumFractionDigits:2})}
@@ -27,6 +27,7 @@ function yearData(data,y){
  let months=Array.from({length:12},(_,i)=>sumOf(days.filter(d=>Number(d.date.slice(5,7))===i+1),'mins'))
  let counts=new Map(days.map(d=>[d.date,1]))
  for(let h of hits)for(let d of h.dates)counts.set(d,(counts.get(d)||0)+1)
+ for(const t of data.jim.tasks||[])for(const date of t.done.filter(match))counts.set(date,(counts.get(date)||0)+1)
  const cash=data.jim.cash.filter(x=>match(x.date))
  return {days,hits,active,trips,months,counts,mins:sumOf(days,'mins'),km:sumOf(days,'km'),gain:sumOf(days,'gain'),marks:hits.reduce((n,h)=>n+h.dates.length,0),net:sumOf(cash,'value')}
 }
@@ -40,7 +41,7 @@ function barJ(root,label,n,peak,text){
 }
 function reviewDates(){
  let y=+day().slice(0,4)
- let ys=new Set(['2027',String(y),...state.days.map(x=>x.date.slice(0,4)),...state.habits.flatMap(h=>h.dates.map(x=>x.slice(0,4))),...state.jim.cash.map(x=>x.date.slice(0,4)),...Object.keys(state.jim.letters)])
+ let ys=new Set(['2027',String(y),...state.days.map(x=>x.date.slice(0,4)),...state.habits.flatMap(h=>h.dates.map(x=>x.slice(0,4))),...state.jim.cash.map(x=>x.date.slice(0,4)),...(state.jim.tasks||[]).flatMap(t=>t.done.map(x=>x.slice(0,4))),...Object.keys(state.jim.letters)])
  optionList($('reviewYear'),[...ys].sort().reverse().map(x=>[x,x]),ys.has($('reviewYear').value)?$('reviewYear').value:'2027')
  let opts=[['all','All check-ins'],['move','Active minutes'],...state.habits.map((h,i)=>['h'+i,h.name])]
  optionList($('heatKind'),opts,opts.some(x=>x[0]===$('heatKind').value)?$('heatKind').value:'all')
@@ -67,7 +68,7 @@ function heatmap(a,y){
   grid.append(cell)
  }
  let scroll=el('div','','heatScroll');scroll.append(labels,grid)
- root.append(scroll,el('small',count+' days marked · '+(mode==='all'?'One point per journal day and habit checkmark.':mode==='move'?'Brighter cells mean more minutes.':'One checkmark per day.')+' Select a square for details.'))
+ root.append(scroll,el('small',count+' days marked · '+(mode==='all'?'One point per journal day, completed priority and habit checkmark.':mode==='move'?'Brighter cells mean more minutes.':'One checkmark per day.')+' Select a square for details.'))
  $('dayDetail').textContent=''
 }
 function paintReview(){
@@ -77,7 +78,10 @@ function paintReview(){
  $('letterTitle').textContent='A note for January 1, '+(+y+1)
  $('letterText').textContent=state.jim.letters[y]||'What do you hope to remember about this year?'
  $('summaryText').replaceChildren(el('div',ended?'Full year · January to December':'Year to date · '+fmt(day()),'tag'),el('h2',a.counts.size?'You showed up on '+a.counts.size+(a.counts.size===1?' day.':' different days.'):'Your first entry starts the story.'))
- statBox($('yearStats'),[['Active days',a.active.length],['Activity time',Math.floor(a.mins/60)+'h '+a.mins%60+'m'],['Distance',numberJ(a.km)+' km'],['Ascent',numberJ(a.gain)+' m'],['Habit checkmarks',a.marks],['Adventure days',a.trips.length],['Journal days',a.days.length],['Fund change',money(a.net)]])
+ statBox($('yearStats'),[['Active days',a.active.length],['Activity time',Math.floor(a.mins/60)+'h '+a.mins%60+'m'],['Distance',numberJ(a.km)+' km'],['Ascent',numberJ(a.gain)+' m'],['Habit checkmarks',a.marks],['Adventure days',a.trips.length],['Journal days',a.days.length],['Fund change',money(a.net)],
+ ['Priorities done',(state.jim.tasks||[]).reduce((n,t)=>n+t.done.filter(x=>x.startsWith(y+'-')).length,0)],
+ ['Morning check-ins',a.days.filter(d=>d.am!==undefined).length],['Evening reflections',a.days.filter(d=>d.pm).length],
+ ['Nights logged',a.days.filter(d=>minutes8(d)!==null).length]])
  heatmap(a,y)
  for(let id of ['months','habitCounts','activityCounts','bodyReview','memories','badges'])$(id).replaceChildren()
  a.months.forEach((n,i)=>barJ($('months'),fmt(y+'-'+String(i+1).padStart(2,'0')+'-01',{month:'short'}),n,Math.max(...a.months),n+' min'))
