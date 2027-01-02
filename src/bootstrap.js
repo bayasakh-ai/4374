@@ -1,5 +1,7 @@
 let currentPage='home'
 function paintExtra(){
+ if(currentPage==='english')paintEnglish()
+ if(currentPage==='achieve')paintAwards()
  if(currentPage==='bodylog')paintBody()
  if(currentPage==='review')paintReview()
  if(currentPage==='trips')paintTrips()

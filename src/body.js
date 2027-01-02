@@ -45,7 +45,7 @@ function paintBody(){
 function paintToday(){
  let last=''
  try{last=localStorage.getItem('jim-last-export')||''}catch{}
- $('backupTip').hidden=last>day(-30)||!(state.days.length||state.jim.tasks?.length||state.habits.some(h=>h.dates.length)||state.gear.length||state.jim.cash.length||Object.keys(state.jim.letters).length)
+ $('backupTip').hidden=last>day(-30)||!(state.days.length||state.jim.english||state.jim.challenges?.length||state.jim.tasks?.length||state.habits.some(h=>h.dates.length)||state.gear.length||state.jim.cash.length||Object.keys(state.jim.letters).length)
  const d=day(),today=state.days.find(x=>x.date===d),yesterday=state.days.find(x=>x.date===day(-1)),t=yearData(state,'2027')
  $('dateNow').textContent=fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'})
  $('quickLog').textContent=today?'Edit today':'Check in'

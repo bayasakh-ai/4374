@@ -1,6 +1,17 @@
 # ЖИМ · Project 4374
 
-A home training coach, habit tracker and outdoor journal. Version 8 includes daily planning, sleep and reflection tools alongside the existing optional device sync.
+A home training coach, habit tracker and outdoor journal. Version 10 includes daily planning, English practice, personal records, challenges and optional device sync.
+
+## Today and the mountain
+
+Choose the Khüiten poster position in My profile. The default pairs it with the briefing and uses a compact landscape on smaller screens. The other layouts put the full poster below all the dashboard cards or on Roadmap alone. Achievements → Year in review opens the archive year-round. The Today banner runs from December 1, 2027 through January 1, 2028, using local dates.
+
+## English and achievements
+
+- English rotates through 30 offline lessons. Search English or Mongolian, save favourites, mark a lesson learned, or add your own examples. A five-question quiz starts with the selected entry and prioritizes saved and personal vocabulary. Marking an entry learned or answering a question counts as a study day.
+- Achievements uses existing entries, including those created before the upgrade. Distances and minutes are day totals. A record by activity uses the primary category of the day. Cumulative climb adds positive elevation gain across entries. The streak includes journal, habit, study and priority days.
+- Challenges can start in the past, today or in the future. Both boundary dates count. Edits to source records recalculate badges, records and challenges. Removing a challenge leaves its source entries intact.
+- The annual review counts study days, quiz answers and check-ins. Learning history, custom words, layout and challenges travel with backups and sync. The in-progress quiz stays in the open tab.
 
 ## Daily life
 
@@ -8,7 +19,7 @@ A home training coach, habit tracker and outdoor journal. Version 8 includes dai
 - Choose Going to sleep at bedtime and I’m awake in the morning. Confirm both local times before saving. The timer uses timestamps and works with the app closed. This is manual tracking without sensor detection. Enter minutes awake to adjust the estimate. One main night is recorded per wake date. Open Trends & goal for earlier dates, a sleep goal and calendar. Sleep charts show minutes while legacy journal hours round to tenths.
 - Morning and evening share the day’s journal record with activities. Reopen either from Journal. A morning check-in can add three priorities. Evening reflection can add a task for tomorrow. Body includes separate morning and evening mood and energy trends.
 - Use the planner arrows to change day. Tap a title to edit its due time or schedule. Checkmarks apply to individual dates. Carryover shows unfinished one-time tasks on Today. Repeating items support daily, weekdays or weekly schedules. Deleting a series clears its completion history.
-- Before upgrading, export a backup and let v7 finish syncing. Close old tabs and reload the production site on each device before editing. The device key, API, credentials, backup schema and D1 table are unchanged. No database migration is needed. Avoid editing with older clients that do not know about v8 fields.
+- Before upgrading, export a backup and let v8 finish syncing. Close old tabs and reload the production site on each device before editing. The device key, API, credentials, backup schema and D1 table are unchanged. No database migration is needed. Avoid editing with older clients that do not know about v10 fields.
 
 Today and Review work locally without sign-in. January 1, 2028 opens the 2027 recap.
 
@@ -33,7 +44,7 @@ Today and Review work locally without sign-in. January 1, 2028 opens the 2027 re
 
 ## Development
 
-Use Node 22.13+ or 24 for the SQLite test. The builder concatenates the source modules in order, generates JIM-v8.html for local use and writes dist for Workers. Static hosting alone only provides local mode.
+Use Node 22.13+ or 24 for the SQLite test. The builder concatenates the source modules in order, generates JIM-v10.html for local use and writes dist for Workers. Static hosting alone only provides local mode.
 
 ```sh
 node build.mjs

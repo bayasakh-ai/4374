@@ -150,3 +150,83 @@ assert.equal(laptop('state.jim.tasks.length'),3)
 assert.equal(laptop('state.jim.sleepGoal'),480)
 assert.equal(laptop('state.days[0].mins'),'20')
 console.log('Passed overnight timer, two check-ins, recurrence, goal, activity edit, briefing, import and v8 sync')
+
+// English, dashboard layout, December visibility and challenges share the v7 envelope.
+assert.equal(phone("recapSeason('2027-11-30')"),false)
+assert.equal(phone("recapSeason('2027-12-01')"),true)
+assert.equal(phone("recapSeason('2028-01-01')"),true)
+assert.equal(phone("recapSeason('2028-01-02')"),false)
+assert.equal(phone("new Set(Array.from({length:30},(_,i)=>daily9(day(i)).id)).size"),30)
+assert.equal(phone("record10('km','Outdoor walk')"),undefined)
+assert.equal(phone("record10('mins').mins"),'20')
+assert.equal(phone("badgesData10()[0].value"),1)
+phone(`
+ $('accountOpen').onclick()
+ $('layout10').value='end'
+ ${submit('profileForm')}
+ page('english')
+ $('addWord').onclick()
+ $('word9').value='example phrase'
+ $('definition9').value='test meaning'
+ $('sentence9').value='Today I learned an example phrase.'
+ ${submit('wordForm')}
+ $('learn9').onclick()
+ $('star9').onclick()
+ $('quiz9').onclick()
+`)
+assert.equal(phone("active9().term"),'example phrase')
+assert.equal(phone("quizState.deck[0].term"),'example phrase')
+assert.equal(phone("new Set(quizState.deck.map(w=>w.id)).size"),5)
+for(let i=0;i<5;i++){
+ if(i)phone("$('quiz9').onclick()")
+ assert.equal(phone('new Set(quizState.options).size'),3)
+ phone(i===0?'answer9(quizState.options.find(x=>x!==quizState.deck[0].meaning))':'answer9(quizState.deck[quizState.index].meaning)')
+ phone('answer9(quizState.options[0])')
+}
+assert.equal(phone('quizState.points'),4)
+assert.equal(phone('language9().days[day()].total'),5)
+assert.equal(phone('yearData(state,2026).study.length'),1)
+phone(`
+ page('achieve')
+ $('add10').onclick()
+ $('title10').value='Practice'
+ $('target10').value='4'
+ $('measure10').value='Correct answers'
+ $('span10').value='1'
+ ${submit('challengeForm')}
+ page('home')
+`)
+assert.equal(phone("challenge10(state.jim.challenges[0]).status"),'Completed')
+assert.equal(phone("challenge10({...state.jim.challenges[0],start:day(-1)}).status"),'Ended')
+assert.equal(phone("challenge10({...state.jim.challenges[0],start:day(1)}).status"),'Upcoming')
+assert.equal(phone("challenge10({...state.jim.challenges[0],target:5}).status"),'Active')
+assert.throws(()=>phone("parse(JSON.stringify({...state,jim:{...state.jim,english:{stars:'bad'}}}))"))
+assert.throws(()=>phone("parse(JSON.stringify({...state,jim:{...state.jim,challenges:[{}]}}))"))
+await phone('syncJournal()')
+await laptop('syncJournal()')
+assert.equal(laptop('state.jim.layout'),'end')
+assert.equal(laptop('language9().words.length'),1)
+assert.equal(laptop('language9().stars.length'),1)
+assert.equal(laptop('counts10()["Correct answers"]'),4)
+assert.equal(laptop('challenge10(state.jim.challenges[0]).status'),'Completed')
+assert.equal(laptop('state.days[0].mins'),'20')
+console.log('Passed v9 lessons, dictionary, quiz scoring, v10 records, challenge boundaries, December banner and cross-device sync')
+const restored=laptop('parse(JSON.stringify(state))')
+assert.equal(restored.jim.layout,'end')
+assert.equal(restored.jim.challenges[0].title,'Practice')
+assert.equal(restored.jim.english.words[0].meaning,'test meaning')
+phone(`
+ const beforeGrowth=state
+ const beforeDate=day
+ for(const [date,hidden] of [['2027-11-30',true],['2027-12-01',false],['2028-01-02',true]]){
+  day=(n=0)=>shiftDate(date,n)
+  paintGrowth()
+  if($('yearBanner10').hidden!==hidden)throw Error('Seasonal banner')
+ }
+ day=beforeDate
+ for(const [mode,host] of [['side','summitSide'],['roadmap','summitPlan'],['end','summitEnd']]){
+  state.jim.layout=mode;paintGrowth()
+  if($(host).hidden||!$(host).children.includes($('mountain10')))throw Error('Mountain position')
+ }
+`)
+console.log('Passed backup restore, poster placements and seasonal dashboard visibility')

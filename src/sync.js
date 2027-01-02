@@ -18,11 +18,13 @@ function displayProfile(){
 $('accountOpen').onclick=()=>{
  $('nickname').value=state.jim.profile?.name||''
  $('weekGoal').value=state.jim.profile?.goal||''
+ $('layout10').value=state.jim.layout||'side'
  $('account').showModal()
 }
 $('accountClose').onclick=()=>$('account').close()
 $('profileForm').onsubmit=e=>{
  e.preventDefault()
+ state.jim.layout=$('layout10').value
  state.jim.profile={name:$('nickname').value.trim(),goal:Number($('weekGoal').value)}
  save('Profile saved');$('account').close()
 }
@@ -78,11 +80,12 @@ function editingNow(){
  return running||started&&!recorded||document.querySelector('dialog[open]:not(#account)')||
   (currentPage!=='home'&&currentPage!=='review')||
   ($('account').open&&($('nickname').value!==(state.jim.profile?.name||'')||
-   $('weekGoal').value!==String(state.jim.profile?.goal||'')))
+   $('layout10').value!==(state.jim.layout||'side')||$('weekGoal').value!==String(state.jim.profile?.goal||'')))
 }
 function acceptCopy(data,rev){
  persist(data,rev,false,Date.now())
- state=data;conflict=null
+ state=data;conflict=null;quizState=null;selected9=''
+ $('layout10').value=state.jim.layout||'side'
  $('nickname').value=state.jim.profile?.name||''
  $('weekGoal').value=state.jim.profile?.goal||''
  activeTag='';loadTraining();program=[];render()

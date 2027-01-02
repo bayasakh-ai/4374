@@ -1,0 +1,51 @@
+#summitRow{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#summitRow[data-layout=side]{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+#summitEnd{order:8}#summitPlan{margin-bottom:20px}
+#summitSide .hero{height:100%;min-height:244px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+#summitSide .hero svg{height:94%;right:-17%;top:auto;bottom:0;max-width:none}
+#summitSide .hero:after{background:linear-gradient(90deg,#101924 0%,#101924a8 39%,transparent 70%)}
+#summitSide h1{font-size:clamp(26px,3.2vw,42px);margin:14px 0 4px}
+#summitSide .hero p{margin:0 0 16px;font-size:13px}
+#summitSide .hero .launch{margin:auto 0 4px;padding:10px 13px}
+#summitSide .route{display:none}#summitSide .peakLabel{bottom:18px;font-size:23px}
+#summitSide .hero .tag{font-size:10px}
+.tiles9{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;order:-1}
+.tiles9 button,.records10>div,#badges10>div,.challenge10{border:1px solid var(--edge);border-radius:16px;background:#141e2a;text-align:left;padding:18px;overflow-wrap:anywhere}
+.tiles9 button:hover{border-color:var(--lime)}
+.tiles9 b,.records10 b{display:block;font-size:21px;margin:8px 0}
+.tiles9 small,#badges10 small,.dictRow9 small{display:block;margin-top:6px;font-weight:400;color:#b7c6d5}
+.tiles9 button:first-child,.lesson9{background:linear-gradient(125deg,#172e3b,#121b26)}
+.lesson9 h2{font-size:clamp(26px,4vw,40px);margin:20px 0 0;line-height:1.1}
+#english article,#achieve article{min-width:0;overflow-wrap:anywhere}
+#meaning9{color:#a8ddff;font-size:19px}
+#example9{border-left:2px solid #79c8ef;padding:6px 14px;margin:20px 0;font-size:17px}
+#example9:empty{display:none}
+#answers9{display:grid;gap:7px}#answers9 button{text-align:left;white-space:normal;overflow-wrap:anywhere}
+.filters9,.dictRow9{display:flex;align-items:center;gap:10px}
+.filters9 input,.filters9 select{min-width:0}.filters9 select{width:38%}
+.dictRow9{border-bottom:1px solid var(--edge)}.dictRow9 button:first-child{flex:1;text-align:left;padding:14px 0;overflow-wrap:anywhere;min-width:0}
+.records10,#badges10{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+#badges10>div.earned10{background:linear-gradient(135deg,#233627,#182321);border-color:#445f36;color:var(--lime)}
+#achieve progress{width:100%;display:block;height:8px;margin-top:14px;accent-color:var(--lime)}
+.challenge10{margin-top:10px}.challenge10 small{display:block;margin-top:6px}
+@media(max-width:850px){
+ #summitRow[data-layout=side]{grid-template-columns:100%}
+ #summitSide .hero{min-height:145px;padding:15px}
+ #summitSide .hero svg{height:100%;right:-30px}
+ #summitSide .hero .tag{font-size:9px;letter-spacing:1px}
+ #summitSide .hero h1{font-size:26px;margin:7px 0}
+ #summitSide .hero p,#summitSide #homeToday{display:none}
+ #summitSide .hero .launch{font-size:12px;padding:8px}
+ #summitSide .peakLabel{font-size:17px;bottom:14px}
+ .records10,#badges10{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tiles9{gap:8px}.tiles9 b,.records10 b{font-size:17px}
+ .tiles9 button,.records10>div,#badges10>div{padding:12px}
+ .tiles9 .tag{font-size:10px;letter-spacing:.5px}
+}
+@media(max-width:470px){#summitSide .hero svg{right:-64px}#badges10{grid-template-columns:100%}.filters9 select{font-size:13px}}
+#summitSide{min-width:0}#summitSide .hero{box-sizing:border-box}
+#summitPlan .hero .route{display:none}
+#english .twocol{grid-template-columns:repeat(2,minmax(0,1fr))}
+#english blockquote{white-space:pre-wrap;overflow-wrap:anywhere}
+#english #answers9 button:disabled{opacity:.8}
+@media(max-width:760px){#english .twocol{grid-template-columns:minmax(0,1fr)}}
