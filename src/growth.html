@@ -1,0 +1,28 @@
+<section id="english" hidden>
+ <div class="sectionTitle"><div><div class="tag">English · Өдөр бүр</div><h1>Daily English</h1></div><button class="primary" id="addWord">＋ Add word</button></div>
+ <div class="twocol">
+ <article class="lesson9"><div class="tag" id="lessonTag"></div><h2 id="term9"></h2><p lang="mn" id="meaning9"></p><blockquote id="example9"></blockquote><p class="small" id="prompt9"></p><div class="row8"><button id="learn9" class="primary"></button><button id="star9" class="muted"></button></div>
+ <div class="row8"><button id="prev9" aria-label="Previous lesson">←</button><button id="today9">Today</button><button id="next9" aria-label="Next lesson">→</button></div></article>
+ <article><div class="tag">Recall practice</div><h2 id="quizTitle"></h2><p id="question9"></p><div id="answers9"></div><p role="status" id="result9"></p><button id="quiz9" class="primary">Start quiz</button></article>
+ </div>
+ <article><div class="line wrap"><h2>My dictionary</h2><small id="score9"></small></div>
+ <div class="filters9"><input id="lookup9" type="search" placeholder="Search English or Mongolian" aria-label="Search dictionary"><select id="filter9" aria-label="Filter entries"><option>All</option><option>Saved</option><option>My words</option><option>Learned</option><option>Expressions</option><option>Vocabulary</option></select></div><div id="dictionary9"></div></article>
+</section>
+<dialog id="wordBox"><form id="wordForm"><h2>My English entry</h2>
+<label>Word or expression<input id="word9" maxlength="80" required></label>
+<label>Meaning or translation<input id="definition9" maxlength="150" required></label>
+<label>Example sentence<textarea id="sentence9" maxlength="350"></textarea></label>
+<div class="row8"><button type="button" class="danger" id="delete9">Delete</button><button type="button" id="cancel9">Cancel</button><button class="primary">Save</button></div></form></dialog>
+<section id="achieve" hidden>
+ <div class="sectionTitle"><div><div class="tag">Project 4374 · All time</div><h1>Achievements</h1></div><button id="archive10" class="muted">Year in review ↗</button></div>
+ <article><div class="line wrap"><h2>Personal records</h2><small>Best logged days</small></div><div class="records10" id="records10"></div></article>
+ <article><div class="line wrap"><h2>Challenges</h2><button id="add10" class="primary">＋ Challenge</button></div><div id="challenges10"></div></article>
+ <article><div class="line wrap"><h2>Milestones</h2><small id="earned10"></small></div><div id="badges10"></div><p class="small">Recalculated from saved history. Editing or deleting entries can change records and badges.</p></article>
+</section>
+<dialog id="challengeBox"><form id="challengeForm"><h2>New challenge</h2>
+<label>Challenge name<input id="title10" required maxlength="75" placeholder="My first month on the trail"></label>
+<label>Measure<select id="measure10"></select></label>
+<div class="pair"><label>Goal<input id="target10" type="number" required min="1" max="1000000" value="10"></label><label>Days<input type="number" id="span10" required min="1" max="365" value="30"></label></div>
+<label>Start date<input type="date" id="start10" required></label>
+<p class="small">Progress comes from your entries within these dates, including the first and last days.</p>
+<div class="row8"><button type="button" id="cancel10">Cancel</button><button class="primary">Create challenge</button></div></form></dialog>

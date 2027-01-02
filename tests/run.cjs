@@ -1,4 +1,4 @@
-const assert=require('node:assert'),html=require('fs').readFileSync(__dirname+'/../JIM-v8.html','utf8')
+const assert=require('node:assert'),html=require('fs').readFileSync(__dirname+'/../JIM-v10.html','utf8')
 class Mock{constructor(){this.value='';this.hidden=true;this.style={};this.children=[]}append(...x){this.children.push(...x)}replaceChildren(){this.children=[]}setAttribute(){}add(){}showModal(){}close(){}}
 const elements=Object.fromEntries([...html.matchAll(/id="(\w+)"/g)].map(m=>[m[1],new Mock()]))
 let events=[],navigator={vibrate:s=>events.push(s)},SpeechSynthesisUtterance=class{constructor(m){this.text=m}},now=1000;const performance={now:()=>now},cancelAnimationFrame=()=>{},requestAnimationFrame=()=>7;const document={body:{classList:{toggle(){}}},addEventListener:(n,f)=>document.onhidden=f,createElement:()=>new Mock(),querySelectorAll:()=>[],getElementById:id=>elements[id]},Option=Mock,window={speechSynthesis:{cancel(){},speak(l){events.push(l.text)},getVoices(){return [{localService:true,lang:"en-US"}]}},addEventListener(){}},scrollTo=()=>{},confirm=()=>true,localStorage={getItem(k){return this[k]},setItem(k,v){this[k]=v}}
